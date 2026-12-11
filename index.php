@@ -12,8 +12,8 @@
   <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"> -->
-  <link rel="stylesheet" href="fontawesome/css/all.min.css?v=3.7">
-  <link rel="stylesheet" href="css/demo.css?v=3.7">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css?v=3.8">
+  <link rel="stylesheet" href="css/demo.css?v=3.8">
 </head>
 
 <body>
@@ -56,7 +56,8 @@
             </span>
           </a>
           <a class="btn" href="#request">Request a Service →</a>
-          <a class="btn outline" href="#about">Learn More</a>
+          <!-- <a class="btn outline" href="#about">Learn More</a> -->
+          <a class="btn green" href="contact.php" target="_blank">Apply to drive →</a>
         </div>
       </div>
     </div>

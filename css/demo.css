@@ -152,8 +152,9 @@ img {
   background: var(--gold);
   /* color: #111; */
   color: #111;
-  font-weight: 800;
-  font-size: 13px;
+  font-weight: 900;
+  /* font-size: 13px; */
+  font-size: 16px;
   border: 1px solid var(--gold);
   transition: .2s
 }
@@ -167,6 +168,13 @@ img {
   background: var(--navy);
   color: #fff;
   border-color: var(--navy)
+}
+
+.btn.green {
+  /* background: var(gold2); */
+  background: #78c306;
+  color: #fff;
+  border-color: #000;
 }
 
 .btn.outline {
@@ -1488,7 +1496,8 @@ section {padding: 30px 0}
 /* Standard placeholder color */
 input::placeholder,
 textarea::placeholder {
-  color: #353535;          /* Replace with your preferred color */
+  /* color: #353535; */
+  color: #8b8888;          /* Replace with your preferred color */
   opacity: 1;              /* Firefox requires opacity: 1 to show full color */
   font-weight: 400;
 }
