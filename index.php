@@ -12,16 +12,16 @@
   <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"> -->
-  <link rel="stylesheet" href="fontawesome/css/all.min.css?v=3.8">
-  <link rel="stylesheet" href="css/demo.css?v=3.8">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css?v=4.0">
+  <link rel="stylesheet" href="css/demo.css?v=4.0">
+  <link rel="stylesheet" href="css/driver-application.css?v=4.0">
 </head>
 
 <body>
 
   <nav class="nav">
     <div class="container">
-      <a class="brand" href="#home"><img src="images/logo_250_v3.png" class="brand-mark_img"></img>
-      </a>
+      <a class="brand" href="#home"><img src="images/logo_250_v3.png" class="brand-mark_img"></img></a>
       <button class="menu" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Open menu">☰</button>
       <div class="links">
         <a class="active" href="#home">Home</a>
@@ -30,6 +30,12 @@
         <a href="#services">Services</a>
         <a href="#why">Why Us</a>
         <a href="#contact">Contact</a>
+        <!-- <a class="driver" href="#driver">Driver</a> -->
+        <a class="driver" href="#driver">
+          <i class="fas fa-car-side driver-icon"></i>
+          <span>Driver</span>
+          <span class="driver-badge">Apply</span>
+        </a>
         <a class="call-us" href="tel:+19135680962">
           <span class="call-title">
             <i class="fas fa-phone-alt"></i> CALL US
@@ -56,8 +62,8 @@
             </span>
           </a>
           <a class="btn" href="#request">Request a Service →</a>
-          <!-- <a class="btn outline" href="#about">Learn More</a> -->
-          <a class="btn green" href="contact.php" target="_blank">Apply to drive →</a>
+          <a class="btn outline" href="#about">Learn More</a>
+          <!-- <a class="btn green" href="contact.php" target="_blank">Apply to drive →</a> -->
         </div>
       </div>
     </div>
@@ -69,7 +75,7 @@
         <div class="eyebrow_v2">About Us</div>
         <h3>Welcome to Selamta Transport LLC</h3>
         <p>At Selamta Transport LLC, we are dedicated to providing safe, dependable, and compassionate services for individuals who need reliable transportation to healthcare appointments, schools and other essential services.</p>
-        <p>We understand that getting  transportation services can sometimes be challenging. Our goal is to make transportation easier by providing professional service that puts the needs, comfort, and dignity of our passengers first.</p>
+        <p>We understand that getting transportation services can sometimes be challenging. Our goal is to make transportation easier by providing professional service that puts the needs, comfort, and dignity of our passengers first.</p>
         <p>Our team is committed to providing a respectful and comfortable transportation experience from the moment we pick you up until you safely reach your destination.</p>
       </div>
     </div>
@@ -722,10 +728,244 @@
     </div>
   </section>
 
+  <!-- ===== Driver application form ===== -->
+  <!-- <section id="driver"> -->
+  <div class="container da-layoutXX m_bot_25" id="driver">
+    <section class="panel da-panel" id="apply" aria-labelledby="apply-title">
+      <div class="eyebrow_v2">Apply Now</div>
+      <h2 id="apply-title">Driver Application Form</h2>
+      <p class="da-lead">Complete the form below. It only takes a few minutes.</p>
+      <p class="da-req-note"><span class="da-star">*</span> indicates a required field</p>
+
+      <form id="driverForm" class="da-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
+
+        <!-- Web3Forms Access Key (existing key, unchanged) -->
+        <input type="hidden" name="access_key" value="986ddd17-c9ce-4ad7-b662-b79fb900290d">
+        <input type="hidden" name="subject" value="New Driver Application - Selamta Transport LLC">
+        <input type="hidden" name="from_name" value="Selamta Driver Application">
+
+        <!-- Spam honeypot (Web3Forms "botcheck"): real users never see or tick this -->
+        <input type="checkbox" name="botcheck" class="da-sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <!-- Personal information -->
+        <fieldset class="da-section">
+          <legend class="da-section-title"><i class="fas fa-user" aria-hidden="true"></i> Personal Information</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="first_name">First Name <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-user" aria-hidden="true"></i>
+                <input id="first_name" name="first_name" type="text" placeholder="e.g. Abebe" autocomplete="given-name" required aria-describedby="first_name_err">
+              </div>
+              <p class="da-error-msg" id="first_name_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="last_name">Last Name <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-user" aria-hidden="true"></i>
+                <input id="last_name" name="last_name" type="text" placeholder="e.g. Kebede" autocomplete="family-name" required aria-describedby="last_name_err">
+              </div>
+              <p class="da-error-msg" id="last_name_err" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Contact information -->
+        <fieldset class="da-section">
+          <legend class="da-section-title"><i class="fas fa-address-book" aria-hidden="true"></i> Contact Information</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="phone">Phone Number <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="(913) 555-0123" autocomplete="tel" required aria-describedby="phone_err">
+              </div>
+              <p class="da-error-msg" id="phone_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email Address <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email_err">
+              </div>
+              <p class="da-error-msg" id="email_err" role="alert"></p>
+            </div>
+            <div class="field full">
+              <label for="address">Contact Address <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-home" aria-hidden="true"></i>
+                <input id="address" name="address" type="text" placeholder="Street address, apt/unit" autocomplete="street-address" required aria-describedby="address_err">
+              </div>
+              <p class="da-error-msg" id="address_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="city">City <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-city" aria-hidden="true"></i>
+                <input id="city" name="city" type="text" placeholder="e.g. Lenexa" autocomplete="address-level2" required aria-describedby="city_err">
+              </div>
+              <p class="da-error-msg" id="city_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="state">State <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <select id="state" name="state" autocomplete="address-level1" required aria-describedby="state_err">
+                  <option value="">Select a state</option>
+                </select>
+              </div>
+              <p class="da-error-msg" id="state_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="zip">ZIP Code <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-mail-bulk" aria-hidden="true"></i>
+                <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 66215" autocomplete="postal-code" required aria-describedby="zip_err">
+              </div>
+              <p class="da-error-msg" id="zip_err" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Vehicle information -->
+        <fieldset class="da-section">
+          <legend class="da-section-title"><i class="fas fa-car" aria-hidden="true"></i> Vehicle Information</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="make">Make <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-car" aria-hidden="true"></i>
+                <input id="make" name="make" type="text" placeholder="e.g. Toyota" required aria-describedby="make_err">
+              </div>
+              <p class="da-error-msg" id="make_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="model">Model <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-car-side" aria-hidden="true"></i>
+                <input id="model" name="model" type="text" placeholder="e.g. Sienna" required aria-describedby="model_err">
+              </div>
+              <p class="da-error-msg" id="model_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="year">Year <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                <input id="year" name="year" type="number" inputmode="numeric" min="1990" placeholder="e.g. 2020" required aria-describedby="year_err">
+              </div>
+              <p class="da-error-msg" id="year_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="seats">Seat Capacity <span class="da-star" aria-hidden="true">*</span></label>
+              <div class="da-input-wrap">
+                <i class="fas fa-chair" aria-hidden="true"></i>
+                <input id="seats" name="seats" type="number" inputmode="numeric" min="1" max="60" placeholder="e.g. 7" required aria-describedby="seats_err">
+              </div>
+              <p class="da-error-msg" id="seats_err" role="alert"></p>
+            </div>
+            <div class="field full da-group" data-group="wheelchair">
+              <span class="da-label" id="wheelchair_label">Wheelchair Access <span class="da-star" aria-hidden="true">*</span></span>
+              <div class="da-choices" role="radiogroup" aria-labelledby="wheelchair_label" aria-describedby="wheelchair_err">
+                <label class="da-choice"><input type="radio" name="wheelchair" value="Yes"><span><i class="fas fa-wheelchair" aria-hidden="true"></i> Yes</span></label>
+                <label class="da-choice"><input type="radio" name="wheelchair" value="No"><span><i class="fas fa-times" aria-hidden="true"></i> No</span></label>
+              </div>
+              <p class="da-error-msg" id="wheelchair_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="insurance_file">Insurance (attach) <span class="da-star" aria-hidden="true">*</span></label>
+              <input id="insurance_file" name="insurance_file" type="file" accept=".pdf,.jpg,.jpeg,.png" required aria-describedby="insurance_file_hint insurance_file_err">
+              <p class="da-hint" id="insurance_file_hint">PDF, JPG or PNG, up to 5 MB.</p>
+              <p class="da-error-msg" id="insurance_file_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="registration_file">Registration (attach) <span class="da-star" aria-hidden="true">*</span></label>
+              <input id="registration_file" name="registration_file" type="file" accept=".pdf,.jpg,.jpeg,.png" required aria-describedby="registration_file_hint registration_file_err">
+              <p class="da-hint" id="registration_file_hint">PDF, JPG or PNG, up to 5 MB.</p>
+              <p class="da-error-msg" id="registration_file_err" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Driving experience -->
+        <fieldset class="da-section">
+          <legend class="da-section-title"><i class="fas fa-road" aria-hidden="true"></i> Driving Experience</legend>
+          <div class="field da-group" data-group="experience">
+            <span class="da-label" id="experience_label">How long have you been driving? <span class="da-star" aria-hidden="true">*</span></span>
+            <div class="da-choices" role="radiogroup" aria-labelledby="experience_label" aria-describedby="experience_err">
+              <label class="da-choice"><input type="radio" name="experience" value="Less than a year"><span>Less than a year</span></label>
+              <label class="da-choice"><input type="radio" name="experience" value="1 to 3 years"><span>1 to 3 years</span></label>
+              <label class="da-choice"><input type="radio" name="experience" value="3 to 5 years"><span>3 to 5 years</span></label>
+              <label class="da-choice"><input type="radio" name="experience" value="5 to 10 years"><span>5 to 10 years</span></label>
+              <label class="da-choice"><input type="radio" name="experience" value="More than 10 years"><span>More than 10 years</span></label>
+            </div>
+            <p class="da-error-msg" id="experience_err" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- Availability -->
+        <fieldset class="da-section">
+          <legend class="da-section-title"><i class="fas fa-calendar-check" aria-hidden="true"></i> Availability</legend>
+          <div class="field da-group" data-group="availability">
+            <span class="da-label" id="availability_label">When are you available? (select all that apply) <span class="da-star" aria-hidden="true">*</span></span>
+            <div class="da-choices" role="group" aria-labelledby="availability_label" aria-describedby="availability_err">
+              <label class="da-choice"><input type="checkbox" name="availability" value="Part time (morning shift)"><span>Part time (morning shift)</span></label>
+              <label class="da-choice"><input type="checkbox" name="availability" value="Part time (afternoon shift)"><span>Part time (afternoon shift)</span></label>
+              <label class="da-choice"><input type="checkbox" name="availability" value="Fulltime"><span>Fulltime</span></label>
+              <label class="da-choice"><input type="checkbox" name="availability" value="Weekends"><span>Weekends</span></label>
+              <label class="da-choice"><input type="checkbox" name="availability" value="Holidays"><span>Holidays</span></label>
+            </div>
+            <p class="da-error-msg" id="availability_err" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- About -->
+        <fieldset class="da-section">
+          <legend class="da-section-title"><i class="fas fa-comment-dots" aria-hidden="true"></i> About You</legend>
+          <div class="field">
+            <label for="about">About Yourself <span class="da-star" aria-hidden="true">*</span></label>
+            <textarea id="about" name="about" maxlength="1500" placeholder="Tell us about your driving experience, your availability, and why you'd like to drive with Selamta Transport." required aria-describedby="about_err about_count"></textarea>
+            <div class="da-counter" id="about_count" aria-live="off">0 / 1500</div>
+            <p class="da-error-msg" id="about_err" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- Optional SMS consent (NOT required; unchecked by default) -->
+        <div class="da-consent">
+          <span class="da-consent-tag">Optional</span>
+          <label class="da-check" for="sms_consent">
+            <input id="sms_consent" name="sms_consent" type="checkbox" value="Yes">
+            <span>Optional SMS updates (not required to apply): I agree to receive recurring automated SMS messages from One KC Express about my driver, monitor, or independent-contractor application, hiring, onboarding, dispatch, route assignments, trip acceptance or start requests, weather alerts, inspections, compliance reminders, and work reminders. Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for help. Consent is not a condition of employment, purchase, or service. See our <a href="https://onekcexpress.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://onekcexpress.com/sms-terms-and-conditions" target="_blank" rel="noopener noreferrer">SMS Terms</a>.</span>
+          </label>
+        </div>
+
+        <!-- Submission feedback -->
+        <div id="formError" class="da-alert error" role="alert">
+          <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+          <span id="formErrorText"></span>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn dark da-submit">
+          <i class="fas fa-spinner fa-spin da-spinner" aria-hidden="true"></i>
+          <i class="fas fa-paper-plane da-submit-icon" aria-hidden="true"></i>
+          <span id="submitText">Submit Application</span>
+        </button>
+      </form>
+
+      <!-- Success state (replaces the form after a successful submission) -->
+      <div id="formSuccess" class="da-success" role="status" aria-live="polite" tabindex="-1">
+        <div class="da-success-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
+        <h2>Application Submitted!</h2>
+        <p>Thank you for your interest in driving with Selamta Transport LLC. We've received your application and our team will review it and contact you soon.</p>
+        <button type="button" id="newApplication" class="btn dark">Submit Another Application</button>
+      </div>
+    </section>
+  </div>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div><a class="brand" href="#home"><img src="images/logo_250.png" class="brand-mark_img"></img><span class="brand-text"><strong>SELAMTA</strong><span>TRANSPORT LLC</span></span></a>
+        <div>
+          <a class="brand" href="#home"><img src="images/logo_250_v3.png" class="brand-mark_img"></img><span class="brand-text"><strong>SELAMTA</strong><span>TRANSPORT LLC</span></span></a>
           <p>Safe Rides • Reliable Service • Compassionate Care</p>
         </div>
         <div>
@@ -747,8 +987,26 @@
 
   <script src="js/jquery-3.7.1.min.js"></script>
   <script src="js/sweetalert2.js"></script>
+  <script src="js/driver_add.js"></script>
   <script>
     $(function() {
+      const navLinks = document.querySelector('.links');
+      const navContainer = document.querySelector('.nav');
+
+      // Collapse when any menu item is clicked
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+        });
+      });
+
+      // Collapse when clicking outside the navbar
+      document.addEventListener('click', (e) => {
+        if (!navContainer.contains(e.target)) {
+          navLinks.classList.remove('open');
+        }
+      });
+
       $('#request-form').on('submit', function(event) {
         event.preventDefault(); // Prevents page redirect / default Web3Forms popup
 

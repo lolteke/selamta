@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Selamta Transport LLC - Driver Application Page
+   --------------------------------------------------------------------------
+   Loaded AFTER css/demo.css. Only page-specific additions live here; every
+   rule is prefixed with "da-" so nothing on other pages can be affected.
+   Colours/variables come from demo.css (:root).
+   ========================================================================== */
+
+:root {
+  --da-error: #c62828;
+  --da-error-bg: #fdecea;
+  --da-success: #2e7d32;
+  --da-success-bg: #eaf6ec;
+  --da-focus: 0 0 0 3px rgba(1, 53, 128, .22);
+}
+
+/* ---------- Page banner (same imagery + navy overlay as the home hero) ---------- */
+.da-hero {
+  position: relative;
+  padding: 0;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  background: #061d35;
+  overflow: hidden;
+}
+.da-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.da-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(2, 23, 43, .94) 0%, rgba(2, 23, 43, .78) 50%, rgba(2, 23, 43, .45) 100%);
+}
+.da-hero .container { position: relative; z-index: 1; padding: 40px 0; }
+.da-hero .eyebrow_v2 { color: rgb(255, 255, 150); -webkit-text-stroke: 0; font-size: 18px; }
+.da-hero h1 {
+  color: #fff;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+}
+.da-hero h1 span { color: #ebb223; }
+.da-hero p { color: #d1d5db; font-size: 16px; max-width: 620px; margin: 0; }
+
+/* ---------- Two-column layout ---------- */
+.da-main { background: var(--light); padding: 40px 0 50px; }
+.da-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---------- Left info panel (navy, like the site's dark sections) ---------- */
+.da-aside {
+  background: linear-gradient(90deg, rgba(2, 29, 56, .97), rgba(2, 29, 56, .90));
+  color: #fff;
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 98px;               /* clears the sticky nav (78px) */
+}
+.da-aside .eyebrow_v2 { color: yellow; -webkit-text-stroke: 0; font-size: 18px; }
+.da-aside h2 { margin: 6px 0 10px; font-size: 22px; color: #fff; }
+.da-aside p { font-size: 13.5px; color: #dce8f2; margin: 0 0 18px; }
+.da-points { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 14px; }
+.da-points li { display: flex; gap: 12px; align-items: flex-start; }
+.da-points i {
+  flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: yellow; font-size: 14px;
+  border: 1px solid rgba(255, 255, 150, .35);
+}
+.da-points b { display: block; font-size: 14px; color: yellow; line-height: 1.3; }
+.da-points span { font-size: 12.5px; color: #fff; }
+.da-aside-call {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 18px; border-top: 1px solid #34516d;
+  font-size: 12.5px; color: #dce8f2;
+}
+.da-aside-call i { color: yellow; font-size: 18px; }
+.da-aside-call a { color: #fff; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.da-aside-call a:hover { color: yellow; }
+
+/* ---------- Form panel ---------- */
+.da-panel { padding: 32px; }
+.da-panel > .eyebrow_v2 { font-size: 22px; }
+.da-panel > h2 { margin-top: 4px; }
+.da-lead { font-size: 13.5px; color: var(--muted); margin: 6px 0 4px; }
+.da-req-note { font-size: 12.5px; color: var(--muted); margin: 0 0 6px; }
+.da-req-note .da-star, .da-label .da-star { color: var(--da-error); font-weight: 800; }
+
+.da-section {
+  margin: 26px 0 0;
+  padding: 20px 0 0;
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.da-section:first-of-type { border-top: 0; padding-top: 0; margin-top: 18px; }
+.da-section-title {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 4px; font-size: 16px; color: var(--navy);
+}
+.da-section-title i {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: var(--gold2); font-size: 13px;
+}
+
+/* Fields: extend the site's .field styles */
+.da-form .field label { font-size: 13.5px; color: var(--navy); }
+.da-form .field input,
+.da-form .field select,
+.da-form .field textarea {
+  font-size: 14px;
+  padding: 12px 14px;
+  border: 1px solid #c3cfdb;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.da-form .field input:hover,
+.da-form .field select:hover,
+.da-form .field textarea:hover { border-color: var(--gold3); }
+.da-form .field input:focus,
+.da-form .field select:focus,
+.da-form .field textarea:focus {
+  border-color: var(--gold3);
+  box-shadow: var(--da-focus);
+}
+.da-form .field textarea { min-height: 130px; }
+.da-form .field select { appearance: auto; cursor: pointer; }
+
+/* Input with a leading icon */
+.da-input-wrap { position: relative; }
+.da-input-wrap > i {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: #6b7f93; font-size: 13px; pointer-events: none;
+}
+.da-input-wrap input, .da-input-wrap select { padding-left: 38px !important; }
+.da-form .field:focus-within .da-input-wrap > i { color: var(--gold3); }
+
+/* Validation states */
+.da-error-msg {
+  display: none; margin: 6px 0 0;
+  font-size: 12.5px; font-weight: 600; color: var(--da-error);
+}
+.da-error-msg i { margin-right: 4px; }
+.field.is-invalid .da-error-msg { display: block; }
+.field.is-invalid input,
+.field.is-invalid select,
+.field.is-invalid textarea { border-color: var(--da-error); background: #fffafa; }
+.field.is-invalid input:focus,
+.field.is-invalid select:focus,
+.field.is-invalid textarea:focus { box-shadow: 0 0 0 3px rgba(198, 40, 40, .2); }
+.field.is-valid input,
+.field.is-valid select,
+.field.is-valid textarea { border-color: #78c306; }
+.da-hint { font-size: 12px; color: #4a5b6c; margin: 5px 0 0; }
+.da-counter { text-align: right; font-size: 12px; color: #4a5b6c; margin-top: 4px; }
+
+/* ---------- Optional SMS consent ---------- */
+.da-consent {
+  margin-top: 22px;
+  background: #f3f8fd;
+  border: 1px solid #cfe0f1;
+  border-left: 4px solid var(--gold3);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.da-consent-tag {
+  display: inline-block; margin-bottom: 8px;
+  font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--gold3); background: #e3eefa; padding: 3px 10px; border-radius: 20px;
+}
+.da-check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.da-check input {
+  flex: 0 0 20px; width: 20px; height: 20px; margin: 3px 0 0;
+  accent-color: var(--gold3); cursor: pointer;
+}
+.da-check input:focus-visible { outline: 3px solid rgba(1, 53, 128, .4); outline-offset: 2px; }
+.da-check span { font-size: 12.5px; line-height: 1.6; color: var(--ink); }
+.da-check a { color: var(--gold3); font-weight: 700; text-decoration: underline; }
+.da-check a:hover { color: #000; }
+
+/* ---------- Submit button + feedback ---------- */
+.da-submit {
+  width: 100%; margin-top: 24px; padding: 15px 22px;
+  font-size: 15px; font-family: inherit; cursor: pointer;
+  border-radius: 30px;
+  box-shadow: 0 6px 16px rgba(6, 43, 82, .25);
+}
+.da-submit:hover { background: var(--gold3); border-color: var(--gold3); box-shadow: 0 9px 22px rgba(1, 53, 128, .35); }
+.da-submit:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.da-submit .da-spinner { display: none; }
+.da-submit.is-loading { opacity: .85; cursor: wait; pointer-events: none; transform: none; }
+.da-submit.is-loading .da-spinner { display: inline-block; }
+.da-submit.is-loading .da-submit-icon { display: none; }
+
+.da-alert {
+  display: none; margin-top: 18px; padding: 14px 16px;
+  border-radius: 8px; font-size: 13.5px; font-weight: 600;
+  align-items: flex-start; gap: 10px;
+}
+.da-alert.show { display: flex; }
+.da-alert i { margin-top: 3px; }
+.da-alert.error { background: var(--da-error-bg); color: var(--da-error); border: 1px solid #f3b5b0; }
+.da-alert a { text-decoration: underline; font-weight: 800; }
+
+.da-success { display: none; text-align: center; padding: 30px 10px; }
+.da-success.show { display: block; }
+.da-success-icon {
+  width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 34px;
+  background: var(--da-success-bg); color: var(--da-success);
+  animation: da-pop .5s cubic-bezier(.175, .885, .32, 1.275);
+}
+.da-success h2 { margin: 0 0 8px; color: var(--navy); font-size: 26px; }
+.da-success p { max-width: 460px; margin: 0 auto 20px; color: var(--ink); font-size: 14.5px; }
+.da-success .btn { cursor: pointer; font-family: inherit; }
+@keyframes da-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Visually hidden (screen readers only) + honeypot */
+.da-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Keyboard focus for links/buttons in the shared nav (non-destructive) */
+.links a:focus-visible, .menu:focus-visible, .brand:focus-visible,
+.footer a:focus-visible { outline: 3px solid var(--gold3); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .da-layout { grid-template-columns: 1fr; }
+  .da-aside { position: static; }
+}
+@media (max-width: 720px) {
+  .da-hero { min-height: 220px; }
+  .da-hero .container { padding: 30px 0; }
+  .da-main { padding: 24px 0 36px; }
+  .da-panel { padding: 22px 16px; }
+  .da-aside { padding: 22px 18px; }
+  .da-consent { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .da-success-icon { animation: none; }
+  .da-form * { transition: none !important; }
+}
+
+
+/* ==========================================================================
+   Vehicle / experience / availability additions
+   ========================================================================== */
+
+/* Group label (radio / checkbox groups) */
+.da-label { display: block; font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+
+/* Selectable "pill" choices */
+.da-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.da-choice { position: relative; cursor: pointer; }
+.da-choice input {
+  position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer;
+}
+.da-choice span {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; font-size: 13.5px; font-weight: 600; color: var(--ink);
+  background: #fff; border: 1px solid #c3cfdb; border-radius: 30px;
+  transition: border-color .2s, background-color .2s, color .2s, box-shadow .2s;
+}
+.da-choice:hover span { border-color: var(--gold3); }
+.da-choice input:checked + span {
+  background: var(--navy); border-color: var(--navy); color: #fff;
+  box-shadow: 0 4px 12px rgba(6, 43, 82, .25);
+}
+.da-choice input:checked + span::before {
+  content: "\f00c"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900;
+  font-size: 11px; color: var(--gold);
+}
+.da-choice input:focus-visible + span { box-shadow: var(--da-focus); border-color: var(--gold3); }
+.da-group.is-invalid .da-choice span { border-color: var(--da-error); }
+.da-group.is-invalid .da-error-msg { display: block; }
+
+/* File inputs */
+.da-form .field input[type="file"] { padding: 9px 12px; cursor: pointer; background: #fff; }
+.da-form .field input[type="file"]::file-selector-button {
+  margin-right: 12px; padding: 7px 14px; border: 0; border-radius: 20px;
+  background: var(--navy); color: #fff; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.da-form .field input[type="file"]::file-selector-button:hover { background: var(--gold3); }
+
+@media (max-width: 720px) {
+  .da-choice { flex: 1 1 100%; }
+  .da-choice span { width: 100%; border-radius: 10px; }
+}
