@@ -12,9 +12,9 @@
   <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"> -->
-  <link rel="stylesheet" href="fontawesome/css/all.min.css?v=4.0">
-  <link rel="stylesheet" href="css/demo.css?v=4.0">
-  <link rel="stylesheet" href="css/driver-application.css?v=4.0">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css?v=4.2">
+  <link rel="stylesheet" href="css/demo.css?v=4.2">
+  <link rel="stylesheet" href="css/driver-application.css?v=4.2">
 </head>
 
 <body>
@@ -571,23 +571,28 @@
           <!-- Web3Forms Key & Unique Subject Identifiers -->
           <input type="hidden" name="access_key" value="986ddd17-c9ce-4ad7-b662-b79fb900290d">
           <!-- <input type="hidden" name="access_key" value="445e191f-7eed-4292-bcb0-cb27067f5990"> -->
-          <input type="hidden" name="subject" value="🚨 New Service Request Submission">
-          <input type="hidden" name="from_name" value="Selamta Service Request">
+          <input type="hidden" name="subject" value="Service Request - Selamta Transport">
+          <input type="hidden" name="from_name" value="Selamta Transport Website">
+          <input type="hidden" name="replyto" id="replyto_email" value="">
+          <!-- <input type="hidden" name="replyto" value="customer@example.com"> -->
+
+          <!-- Honeypot spam trap (keep hidden with CSS) -->
+          <input type="checkbox" name="botcheck" style="display:none;">
 
           <div class="form-grid">
             <div class="field">
-              <label for="full_name">Full Name *</label>
-              <input id="full_name" name="name" required>
+              <label for="ser_full_name">Full Name *</label>
+              <input id="ser_full_name" name="name" required>
             </div>
 
             <div class="field">
-              <label for="phone">Phone Number *</label>
-              <input id="phone" name="phone" required type="tel">
+              <label for="ser_phone">Phone Number *</label>
+              <input id="ser_phone" name="phone" required type="tel">
             </div>
 
             <div class="field">
-              <label for="email">Email Address *</label>
-              <input id="email" name="email" required type="email">
+              <label for="ser_email">Email Address *</label>
+              <input id="ser_email" name="email" required type="email">
             </div>
 
             <div class="field">
@@ -622,8 +627,8 @@
             </div>
 
             <div class="field full">
-              <label for="message">Message / Special Requirements</label>
-              <textarea id="message" name="message" placeholder="Tell us about mobility needs, recurring trips, or other requirements."></textarea>
+              <label for="ser_message">Message / Special Requirements</label>
+              <textarea id="ser_message" name="message" placeholder="Tell us about mobility needs, recurring trips, or other requirements."></textarea>
             </div>
 
             <div class="field full">
@@ -683,8 +688,16 @@
           <input type="hidden" name="access_key" value="986ddd17-c9ce-4ad7-b662-b79fb900290d">
 
           <!-- Optional: Custom Email Subject -->
-          <input type="hidden" name="subject" value="New Website Contact Message">
-          <input type="hidden" name="from_name" value="Selamta Website Contact Form">
+          <!-- <input type="hidden" name="subject" value="New Website Contact Message"> -->
+          <!-- <input type="hidden" name="from_name" value="Selamta Website Contact Form"> -->
+
+          <input type="hidden" name="subject" value="Contact Message - Selamta Transport">
+          <input type="hidden" name="from_name" value="Selamta Transport Website">
+          <input type="hidden" name="replyto" id="replyto_email" value="">
+          <!-- <input type="hidden" name="replyto" value="customer@example.com"> -->
+
+          <!-- Honeypot spam trap (keep hidden with CSS) -->
+          <input type="checkbox" name="botcheck" style="display:none;">
 
           <div class="form-group">
             <label for="full_name">Full Name</label>
@@ -692,8 +705,8 @@
           </div>
 
           <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+            <label for="chat_email">Email Address</label>
+            <input type="email" id="chat_email" name="email" placeholder="john@example.com" required>
           </div>
 
           <div class="form-group">
@@ -741,8 +754,13 @@
 
         <!-- Web3Forms Access Key (existing key, unchanged) -->
         <input type="hidden" name="access_key" value="986ddd17-c9ce-4ad7-b662-b79fb900290d">
-        <input type="hidden" name="subject" value="New Driver Application - Selamta Transport LLC">
-        <input type="hidden" name="from_name" value="Selamta Driver Application">
+        <!-- <input type="hidden" name="subject" value="New Driver Application - Selamta Transport LLC"> -->
+        <!-- <input type="hidden" name="from_name" value="Selamta Driver Application"> -->
+
+        <input type="hidden" name="subject" value="Driver Application - Selamta Transport LLC">
+        <input type="hidden" name="from_name" value="Selamta Transport LLC">
+        <input type="checkbox" name="botcheck" style="display:none;">
+        
 
         <!-- Spam honeypot (Web3Forms "botcheck"): real users never see or tick this -->
         <input type="checkbox" name="botcheck" class="da-sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -755,7 +773,7 @@
               <label for="first_name">First Name <span class="da-star" aria-hidden="true">*</span></label>
               <div class="da-input-wrap">
                 <i class="fas fa-user" aria-hidden="true"></i>
-                <input id="first_name" name="first_name" type="text" placeholder="e.g. Abebe" autocomplete="given-name" required aria-describedby="first_name_err">
+                <input id="first_name" name="first_name" type="text" placeholder="e.g. Jhon" autocomplete="given-name" required aria-describedby="first_name_err">
               </div>
               <p class="da-error-msg" id="first_name_err" role="alert"></p>
             </div>
@@ -763,17 +781,10 @@
               <label for="last_name">Last Name <span class="da-star" aria-hidden="true">*</span></label>
               <div class="da-input-wrap">
                 <i class="fas fa-user" aria-hidden="true"></i>
-                <input id="last_name" name="last_name" type="text" placeholder="e.g. Kebede" autocomplete="family-name" required aria-describedby="last_name_err">
+                <input id="last_name" name="last_name" type="text" placeholder="e.g. Smith" autocomplete="family-name" required aria-describedby="last_name_err">
               </div>
               <p class="da-error-msg" id="last_name_err" role="alert"></p>
             </div>
-          </div>
-        </fieldset>
-
-        <!-- Contact information -->
-        <fieldset class="da-section">
-          <legend class="da-section-title"><i class="fas fa-address-book" aria-hidden="true"></i> Contact Information</legend>
-          <div class="form-grid">
             <div class="field">
               <label for="phone">Phone Number <span class="da-star" aria-hidden="true">*</span></label>
               <div class="da-input-wrap">
@@ -871,7 +882,7 @@
               </div>
               <p class="da-error-msg" id="wheelchair_err" role="alert"></p>
             </div>
-            <div class="field">
+            <!-- <div class="field">
               <label for="insurance_file">Insurance (attach) <span class="da-star" aria-hidden="true">*</span></label>
               <input id="insurance_file" name="insurance_file" type="file" accept=".pdf,.jpg,.jpeg,.png" required aria-describedby="insurance_file_hint insurance_file_err">
               <p class="da-hint" id="insurance_file_hint">PDF, JPG or PNG, up to 5 MB.</p>
@@ -882,6 +893,23 @@
               <input id="registration_file" name="registration_file" type="file" accept=".pdf,.jpg,.jpeg,.png" required aria-describedby="registration_file_hint registration_file_err">
               <p class="da-hint" id="registration_file_hint">PDF, JPG or PNG, up to 5 MB.</p>
               <p class="da-error-msg" id="registration_file_err" role="alert"></p>
+            </div> -->
+            <div class="field">
+              <label for="insurance_provider">Insurance Provider Company <span class="da-star" aria-hidden="true">*</span></label>
+              <input id="insurance_provider" name="insurance_file" type="text" placeholder="Insurance Provider Company" required aria-describedby="insurance_provider_err">
+              <!-- <p class="da-hint" id="insurance_provider_hint">PDF, JPG or PNG, up to 5 MB.</p> -->
+              <p class="da-error-msg" id="insurance_provider_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="registration_expiry">Registration Expiration Date <span class="da-star" aria-hidden="true">*</span></label>
+              <input id="registration_expiry" name="registration_expiry" type="date" placeholder="Registration Expiration Date" required aria-describedby="registration_expiry_err">
+              <!-- <p class="da-hint" id="registration_expiry_hint">PDF, JPG or PNG, up to 5 MB.</p> -->
+              <p class="da-error-msg" id="registration_expiry_err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="plate_number">Vehicle Plate Number <span class="da-star" aria-hidden="true">*</span></label>
+              <input id="plate_number" name="plate_number" type="text" placeholder="Vehicle Plate Number" required aria-describedby="plate_number_err">
+              <p class="da-error-msg" id="plate_number_err" role="alert"></p>
             </div>
           </div>
         </fieldset>
@@ -919,7 +947,7 @@
         </fieldset>
 
         <!-- About -->
-        <fieldset class="da-section">
+        <!-- <fieldset class="da-section">
           <legend class="da-section-title"><i class="fas fa-comment-dots" aria-hidden="true"></i> About You</legend>
           <div class="field">
             <label for="about">About Yourself <span class="da-star" aria-hidden="true">*</span></label>
@@ -927,14 +955,14 @@
             <div class="da-counter" id="about_count" aria-live="off">0 / 1500</div>
             <p class="da-error-msg" id="about_err" role="alert"></p>
           </div>
-        </fieldset>
+        </fieldset> -->
 
         <!-- Optional SMS consent (NOT required; unchecked by default) -->
         <div class="da-consent">
           <span class="da-consent-tag">Optional</span>
           <label class="da-check" for="sms_consent">
             <input id="sms_consent" name="sms_consent" type="checkbox" value="Yes">
-            <span>Optional SMS updates (not required to apply): I agree to receive recurring automated SMS messages from One KC Express about my driver, monitor, or independent-contractor application, hiring, onboarding, dispatch, route assignments, trip acceptance or start requests, weather alerts, inspections, compliance reminders, and work reminders. Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for help. Consent is not a condition of employment, purchase, or service. See our <a href="https://onekcexpress.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://onekcexpress.com/sms-terms-and-conditions" target="_blank" rel="noopener noreferrer">SMS Terms</a>.</span>
+            <span>SMS updates</span>
           </label>
         </div>
 
@@ -944,7 +972,7 @@
           <span id="formErrorText"></span>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn dark da-submit">
+        <button type="submit" id="ApplysubmitBtn" class="btn dark da-submit">
           <i class="fas fa-spinner fa-spin da-spinner" aria-hidden="true"></i>
           <i class="fas fa-paper-plane da-submit-icon" aria-hidden="true"></i>
           <span id="submitText">Submit Application</span>
@@ -987,33 +1015,35 @@
 
   <script src="js/jquery-3.7.1.min.js"></script>
   <script src="js/sweetalert2.js"></script>
-  <script src="js/driver_add.js"></script>
+  <script src="js/driver_add.js?v=4.2"></script>
   <script>
     $(function() {
       const navLinks = document.querySelector('.links');
       const navContainer = document.querySelector('.nav');
 
-      // Collapse when any menu item is clicked
-      navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('open');
+      if (navLinks) {
+        navLinks.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            navLinks.classList.remove('open');
+          });
         });
-      });
+      }
 
-      // Collapse when clicking outside the navbar
-      document.addEventListener('click', (e) => {
-        if (!navContainer.contains(e.target)) {
-          navLinks.classList.remove('open');
-        }
-      });
+      if (navLinks && navContainer) {
+        document.addEventListener('click', function(e) {
+          if (!navContainer.contains(e.target)) {
+            navLinks.classList.remove('open');
+          }
+        });
+      }
 
       $('#request-form').on('submit', function(event) {
-        event.preventDefault(); // Prevents page redirect / default Web3Forms popup
+        event.preventDefault();
 
         var form = $(this);
         var submitButton = form.find('button[type="submit"]');
+        var originalText = submitButton.text();
 
-        // Disable button & show loading state
         submitButton.prop('disabled', true).text('Sending...');
 
         $.ajax({
@@ -1023,8 +1053,7 @@
             dataType: 'json'
           })
           .done(function(response) {
-            if (response.success) {
-              // Show SweetAlert2 Success Dialogue
+            if (response && response.success) {
               Swal.fire({
                 title: 'Request Submitted!',
                 text: 'Thank you! We have received your transportation request and will reach out shortly.',
@@ -1032,13 +1061,11 @@
                 confirmButtonColor: '#2563eb',
                 confirmButtonText: 'Great!'
               });
-
-              form[0].reset(); // Clear the form fields
+              form[0].reset();
             } else {
-              // Show SweetAlert2 Error Dialogue
               Swal.fire({
                 title: 'Submission Failed',
-                text: response.message || 'Unable to process your request. Please try again.',
+                text: (response && response.message) || 'Unable to process your request. Please try again.',
                 icon: 'error',
                 confirmButtonColor: '#dc2626'
               });
@@ -1053,67 +1080,83 @@
             });
           })
           .always(function() {
-            submitButton.prop('disabled', false).text('Click Here →');
+            submitButton.prop('disabled', false).text(originalText || 'Click Here →');
           });
       });
-    });
 
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
+      var contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
 
-      const form = this;
-      const submitBtn = document.getElementById('submitBtn');
-      const responseDiv = document.getElementById('formResponse');
+          var form = this;
+          var submitBtn = form.querySelector('button[type="submit"]') || document.getElementById('contactSubmitBtn');
+          var responseDiv = document.getElementById('formResponse');
+          var originalHtml = submitBtn ? submitBtn.innerHTML : '';
 
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-      responseDiv.className = 'form-response';
-      responseDiv.textContent = '';
-
-      const formData = new FormData(form);
-
-      fetch(form.action, {
-          method: 'POST',
-          body: formData
-        })
-        .then(async (response) => {
-          let json = await response.json();
-          if (response.status === 200) {
-            //responseDiv.className = 'form-response success';
-            //responseDiv.textContent = 'Message sent successfully! Check your Gmail inbox soon.';
-            Swal.fire({
-              title: 'Message Submitted!',
-              text: 'Thank you! Message sent successfully! Check your Gmail inbox soon.',
-              icon: 'success',
-              confirmButtonColor: '#2563eb',
-              confirmButtonText: 'Great!'
-            });
-            form.reset();
-          } else {
-            //responseDiv.className = 'form-response error';
-            //responseDiv.textContent = json.message || 'Something went wrong. Please try again.';
-            Swal.fire({
-              title: 'Submission Failed',
-              text: response.message || 'Something went wrong. Please try again.',
-              icon: 'error',
-              confirmButtonColor: '#dc2626'
-            });
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
           }
-        })
-        .catch(() => {
-          responseDiv.className = 'form-response error';
-          responseDiv.textContent = 'Failed to submit form. Check your connection.';
-          Swal.fire({
-            title: 'Network Error',
-            text: 'Could not submit your request. Please call us directly at +1 913 568 0962.',
-            icon: 'warning',
-            confirmButtonColor: '#2563eb'
-          });
-        })
-        .finally(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+          if (responseDiv) {
+            responseDiv.className = 'form-response';
+            responseDiv.textContent = '';
+          }
+
+          var formData = new FormData(form);
+
+          fetch(form.action, {
+              method: 'POST',
+              body: formData
+            })
+            .then(function(response) {
+              return response.json().then(function(json) {
+                return {
+                  ok: response.ok,
+                  status: response.status,
+                  json: json
+                };
+              });
+            })
+            .then(function(result) {
+              if (result.ok && result.json && result.json.success) {
+                Swal.fire({
+                  title: 'Message Submitted!',
+                  text: 'Thank you! Message sent successfully! Check your Gmail inbox soon.',
+                  icon: 'success',
+                  confirmButtonColor: '#2563eb',
+                  confirmButtonText: 'Great!'
+                });
+                form.reset();
+              } else {
+                Swal.fire({
+                  title: 'Submission Failed',
+                  text: (result.json && result.json.message) || 'Something went wrong. Please try again.',
+                  icon: 'error',
+                  confirmButtonColor: '#dc2626'
+                });
+              }
+            })
+            .catch(function() {
+              if (responseDiv) {
+                responseDiv.className = 'form-response error';
+                responseDiv.textContent = 'Failed to submit form. Check your connection.';
+              }
+              Swal.fire({
+                title: 'Network Error',
+                text: 'Could not submit your request. Please call us directly at +1 913 568 0962.',
+                icon: 'warning',
+                confirmButtonColor: '#2563eb'
+              });
+            })
+            .finally(function() {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHtml || '<i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message';
+              }
+            });
         });
+      }
     });
   </script>
 </body>

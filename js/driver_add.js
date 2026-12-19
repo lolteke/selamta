@@ -7,8 +7,8 @@
       var ENDPOINT = 'https://api.web3forms.com/submit';
       var TIMEOUT_MS = 20000;
       var PHONE_FALLBACK = '+1 913 568 0962';
-      var MAX_FILE_MB = 5;                           // Web3Forms default uploader limit
-      var ALLOWED_EXT = ['pdf', 'jpg', 'jpeg', 'png'];
+      //var MAX_FILE_MB = 5;                           // Web3Forms default uploader limit
+      //var ALLOWED_EXT = ['pdf', 'jpg', 'jpeg', 'png'];
 
       var STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware',
         'District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas',
@@ -22,12 +22,12 @@
          Element references
          ------------------------------------------------------------------ */
       var form = document.getElementById('driverForm');
-      var submitBtn = document.getElementById('submitBtn');
+      var submitBtn = document.getElementById('ApplysubmitBtn');
       var submitText = document.getElementById('submitText');
       var errorBox = document.getElementById('formError');
       var errorText = document.getElementById('formErrorText');
       var successBox = document.getElementById('formSuccess');
-      var aboutCounter = document.getElementById('about_count');
+      //var aboutCounter = document.getElementById('about_count');
       var isSubmitting = false; // guards against double submission
 
       // Use our own validation messages (keeps native validation if JS is off)
@@ -60,7 +60,7 @@
       }
 
       // Attachment rule: required, allowed type, size limit
-      function fileRule(label) {
+      /*function fileRule(label) {
         return function (v, input) {
           var file = input.files && input.files[0];
           if (!file) return 'Please attach your ' + label + '.';
@@ -69,7 +69,7 @@
           if (file.size > MAX_FILE_MB * 1024 * 1024) return 'File is too large. Maximum size is ' + MAX_FILE_MB + ' MB.';
           return '';
         };
-      }
+      }*/
 
       var rules = {
         first_name: validateName('first name'),
@@ -128,13 +128,28 @@
           if (!/^\d+$/.test(v) || n < 1 || n > 60) return 'Enter a whole number between 1 and 60.';
           return '';
         },
-        insurance_file: fileRule('proof of insurance'),
-        registration_file: fileRule('vehicle registration'),
-        about: function (v) {
+        //insurance_file: fileRule('proof of insurance'),
+        //registration_file: fileRule('vehicle registration'),
+        /*about: function (v) {
           if (!v) return 'Please tell us a little about yourself.';
           if (v.length < 20) return 'Please write at least 20 characters (' + v.length + '/20).';
           return '';
-        }
+        }*/
+        plate_number: function (v) {
+          if (!v) return 'Please enter the vehicle plate number.';
+          if (v.length < 2) return 'Vehicle plate number must be at least 2 characters.';
+          return '';
+        },
+        insurance_provider: function (v) {
+          if (!v) return 'Please enter your insurance provider company.';
+          if (v.length < 2) return 'Insurance provider must be at least 2 characters.';
+          return '';
+        },
+        registration_expiry: function (v) {
+          if (!v) return 'Please select your registration expiration date.';
+          if (isNaN(Date.parse(v))) return 'Please enter a valid expiration date.';
+          return '';
+        },
       };
 
       /* ------------------------------------------------------------------
@@ -235,11 +250,11 @@
       }
 
       // Character counter for "About Yourself"
-      var aboutInput = document.getElementById('about');
+      /*var aboutInput = document.getElementById('about');
       function updateCounter() {
         aboutCounter.textContent = aboutInput.value.length + ' / ' + aboutInput.maxLength;
       }
-      aboutInput.addEventListener('input', updateCounter);
+      aboutInput.addEventListener('input', updateCounter);*/
 
       /* ------------------------------------------------------------------
          Submission
@@ -292,20 +307,23 @@
         add('Vehicle Model', val('model'));
         add('Vehicle Year', val('year'));
         add('Seat Capacity', val('seats'));
+        add('Vehicle Plate Number', val('plate_number'));
         add('Wheelchair Access', checked('wheelchair')[0] || '');
         add('Driving Experience', checked('experience')[0] || '');
         add('Availability', checked('availability').join(', '));
+        add('Insurance Provider Company', val('insurance_provider'));
+        add('Registration Expiration Date', val('registration_expiry'));
 
-        add('About Yourself', val('about'));
+        //add('About Yourself', val('about'));
         add('SMS Consent (Optional)', document.getElementById('sms_consent').checked ? 'Yes' : 'No');
         add('Submitted At', new Date().toString());
         add('Submitted From', window.location.href);
 
         // Attachments (Web3Forms Pro feature)
-        var ins = document.getElementById('insurance_file').files[0];
+        /*var ins = document.getElementById('insurance_file').files[0];
         var reg = document.getElementById('registration_file').files[0];
         data.append('Insurance Document', ins, ins.name);
-        data.append('Registration Document', reg, reg.name);
+        data.append('Registration Document', reg, reg.name);*/
         return data;
       }
 
@@ -371,7 +389,7 @@
           group.classList.remove('is-invalid');
           document.getElementById(group.getAttribute('data-group') + '_err').textContent = '';
         });
-        updateCounter();
+        //updateCounter();
         form.style.display = 'none';
         document.querySelector('.da-req-note').style.display = 'none';
         document.querySelector('.da-lead').style.display = 'none';
